@@ -4,6 +4,7 @@ import heroImg from './assets/images/hero-girl.png';
 import { Routes, Route, Link } from 'react-router-dom';
 import axios from 'axios';
 import {useEffect, useState} from 'react';
+import Login from './Login';
 import{
   FaCode,
   FaChartBar,
@@ -12,17 +13,79 @@ import{
   FaBriefcase,
   FaUsers
 }from 'react-icons/fa';
-function App(){
-  return(
+function App() {
+  return (
+    <>
+      <Navbar />
+
       <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/post-job" element={<PostJob />} />
+        <Route path="/" element={<Home />} />
+        <Route path="/post-job" element={<PostJob />} />
+        <Route path="/login" element={<Login />} />
       </Routes>
+    </>
+  );
+}
+function Navbar() {
+  return (
+    <nav className="navbar">
+
+      <h2>💼 JobPortal</h2>
+
+      <div className="nav-links">
+        <Link to="/">Home</Link>
+        <Link to="/jobs">Jobs</Link>
+        <Link to="/companies">Companies</Link>
+        <Link to="/about">About</Link>
+      </div>
+
+      <div className="nav-buttons">
+        <Link to="/post-job" className="post-job-btn">
+          Post a Job
+        </Link>
+
+        <Link to="/login" className="login-btn">
+          Login
+        </Link>
+
+        <button className="register">Register</button>
+      </div>
+
+    </nav>
   );
 }
 function Home(){
  
   const[jobs,setJobs]=useState([]);
+  const sampleJobs = [
+  {
+    id: 101,
+    title: "Java Developer",
+    companyName: "TCS",
+    description: "Looking for a Java Developer.",
+    location: "Chennai",
+    jobType: "Full Time",
+    salary: 50000
+  },
+  {
+    id: 102,
+    title: "React Developer",
+    companyName: "Infosys",
+    description: "Looking for a React Developer.",
+    location: "Bangalore",
+    jobType: "Full Time",
+    salary: 45000
+  },
+  {
+    id: 103,
+    title: "Software Engineer",
+    companyName: "Accenture",
+    description: "Looking for a Software Engineer.",
+    location: "Hyderabad",
+    jobType: "Full Time",
+    salary: 60000
+  }
+];
   useEffect(()=>{
    axios.get("http://localhost:8080/api/jobs")
     .then(response=>{
@@ -34,25 +97,6 @@ function Home(){
   },[]);
   return(
   <>
-  {/* Navigation Bar */}
-  <nav className="navbar">
-  <h2>💼 JobPortal</h2>
- <div className="nav-links">
-         <a href="/">Home</a>
-         <a href="/jobs">Jobs</a>
-          <a href="/companies">Companies</a>
-          <a href="/about">About</a>
- </div>
-
-<div className="nav-buttons">
- <Link to="/post-job" className="post-job-btn">
-    Post a Job
-  </Link>
-  <button>Login</button>
-  <button className="register">Register</button>
-</div>
-  </nav>
-
      {/* Hero Section */}
      <section className="hero">
      <div className="hero-content">
@@ -142,7 +186,7 @@ function Home(){
 
   <div className="jobs-container">
    {
-    jobs.map(job=>(
+    (jobs.length > 0 ? jobs : sampleJobs).map(job=>(
      <div className="job-card" key={job.id}>
       <h3>{job.title}</h3>
       <p>{job.description}</p>
