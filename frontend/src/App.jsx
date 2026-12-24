@@ -5,6 +5,8 @@ import { Routes, Route, Link } from 'react-router-dom';
 import axios from 'axios';
 import {useEffect, useState} from 'react';
 import Login from './Login';
+import Register from './Register';
+import ForgotPassword from './ForgotPassword';
 import{
   FaCode,
   FaChartBar,
@@ -22,6 +24,8 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/post-job" element={<PostJob />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
       </Routes>
     </>
   );
@@ -48,7 +52,9 @@ function Navbar() {
           Login
         </Link>
 
-        <button className="register">Register</button>
+       <Link to="/register" className="register-btn">
+  Register
+</Link>
       </div>
 
     </nav>

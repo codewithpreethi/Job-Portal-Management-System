@@ -5,7 +5,6 @@ import com.preethi.jobportal.dto.JobResponse;
 import com.preethi.jobportal.entity.Job;
 import com.preethi.jobportal.service.JobService;
 import org.springframework.web.bind.annotation.*;
-import com.preethi.jobportal.entity.User;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;

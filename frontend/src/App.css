@@ -662,49 +662,246 @@ body {
 
 /* REGISTER */
 
-.register-text {
-  text-align: center;
-  margin-top: 25px;
-  color: #77718c;
+.register-form {
+    width: 50%;
+    padding: 35px 60px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow-y: auto;
 }
 
-.register-text a {
-  color: #7135d5;
-  font-weight: 600;
-  text-decoration: none;
+.register-form h1 {
+    font-size: 32px;
+    margin-bottom: 25px;
+    color: #17133b;
 }
 
-/* RESPONSIVE */
-
-@media (max-width: 1100px) {
-  .login-container {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .login-image {
-    display: none;
-  }
-
-  .login-card {
-    margin: auto;
-  }
+.register-field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
 }
 
-@media (max-width: 700px) {
-  .login-container {
-    grid-template-columns: 1fr;
-    padding: 30px 20px;
-  }
+.register-field label {
+    margin-bottom: 8px;
+    font-size: 15px;
+}
 
-  .login-left {
+.register-field input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd6f5;
+    border-radius: 8px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+.register-container {
+    display: flex;
+    width: 100%;
+    height: calc(100vh - 80px);
+    overflow: hidden;
+}
+
+.register-image {
+    width: 50%;
+    height: 100%;
+    flex-shrink: 0;
+}
+
+.register-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.register-form {
+    width: 50%;
+    padding: 40px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #f5e5ff;
+    box-sizing: border-box;
+}
+.nav-buttons .register-btn {
+    display: inline-block;
+    background: #5835d5;
+    color: white;
+    padding: 11px 20px;
+    border: 1px solid #5835d5;
+    border-radius: 8px;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+.nav-buttons .register-btn:hover {
+    background: #4325b5;
+    color: white;
+}
+/* Compact Navbar */
+.navbar {
+    height: 70px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+}
+
+.nav-buttons .register-btn {
+    display: inline-block;
+    background: #5835d5;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+/* Registration Layout */
+.register-container {
+    display: flex;
+    width: 100%;
+    height: calc(100vh - 70px);
+    overflow: hidden;
+}
+
+.register-image {
+    width: 50%;
+    height: 100%;
+}
+
+.register-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.register-form {
+    width: 50%;
+    padding: 20px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #f5e5ff;
+    overflow-y: auto;
+}
+
+.register-form h1 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.register-field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 9px;
+}
+
+.register-field label {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.register-field input,
+.register-field select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd6f5;
+    border-radius: 8px;
+    font-size: 14px;
+    background: white;
+}
+
+.register-submit {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background: #5835d5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.register-login {
     text-align: center;
-  }
+    margin-top: 12px;
+    font-size: 14px;
+}
+/* Forgot Password Page */
 
-  .login-left h1 {
-    font-size: 30px;
-  }
+.forgot-container {
+    display: flex;
+    width: 100%;
+    height: calc(100vh - 70px);
+    overflow: hidden;
+}
 
-  .login-card {
-    margin: auto;
-  }
+.forgot-image {
+    width: 50%;
+    height: 100%;
+    flex-shrink: 0;
+}
+
+.forgot-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.forgot-form {
+    width: 50%;
+    padding: 40px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #f5e5ff;
+    box-sizing: border-box;
+}
+
+.forgot-form h1 {
+    font-size: 32px;
+    margin-bottom: 15px;
+    color: #17133b;
+}
+
+.forgot-form p {
+    margin-bottom: 30px;
+}
+
+.forgot-form label {
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+.forgot-form input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd6f5;
+    border-radius: 8px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.forgot-form button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 25px;
+    background: #5835d5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.back-login {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.back-login a {
+    color: #5835d5;
 }
