@@ -7,6 +7,7 @@ import {useEffect, useState} from 'react';
 import Login from './Login';
 import Register from './Register';
 import ForgotPassword from './ForgotPassword';
+import Jobs from './Jobs';
 import{
   FaCode,
   FaChartBar,
@@ -26,6 +27,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/jobs" element={<Jobs />} />
       </Routes>
     </>
   );

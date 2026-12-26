@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import forgotGirl from "./assets/images/forgot-password-girl.png";
-
+import axios from "axios";
 function ForgotPassword() {
     const [email, setEmail] = useState("");
 
-    const handleReset = () => {
+    const handleReset = async() => {
         if (email.trim() === "") {
             alert("Email is required");
             return;
@@ -16,7 +16,15 @@ function ForgotPassword() {
             return;
         }
 
-        alert("Email validation successful!");
+        try{
+            const response=await axios.post("http://localhost:8080/api/users/forgot-password",
+                 { email });
+            alert("Reset token generated successfully!");
+            console.log("Reset Token:",response.data);
+        }catch(error){
+            console.log("Error:",error);
+            alert("Unable to process your request.");
+        }
     };
 
     return (
